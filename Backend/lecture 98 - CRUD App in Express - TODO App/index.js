@@ -31,14 +31,14 @@ app.post("/todos", async (req, res) => {
     //validation
     if (!title?.trim()) {
         return res.status(400).json({
-            sucess: false,
+            success: false,
             message: "Title is Required"
         })
     }
 
     if (!description?.trim()) {
         return res.status(400).json({
-            sucess: false,
+            success: false,
             message: "Description is Required"
         })
     }
@@ -58,7 +58,7 @@ app.post("/todos", async (req, res) => {
     await fs.writeFile("todos.json", JSON.stringify(data, null, 2))
 
     res.status(201).json({
-        sucess: true, message: "Todo created successfully", data: newTodo
+        success: true, message: "Todo created successfully", data: newTodo
 
     })
 
@@ -114,13 +114,6 @@ app.patch("/todos/:id", async (req, res) => {
         })
     }
 
-    if (!updateTodo) {
-        res.status(404).json({
-            sucess: false,
-            message: "Todo not found",
-        })
-    }
-
     if (title?.trim()) {
         updateTodo.title = title;
     }
@@ -138,7 +131,7 @@ app.patch("/todos/:id", async (req, res) => {
     res.status(200).json({
         sucess: true,
         message: "Todo update successfully",
-        data: updateTodo
+        data: updateTodo,
     })
 
 });
